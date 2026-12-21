@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!--
+    ========================================================================
+    UI OS · Phase 1–2 · CORE SHELL + WINDOW MANAGER · Obsidian Titanium
+    Top bar, desktop icon grid, taskbar/dock, launcher, system menu and
+    floating windows (desktop) / full-screen windows (phone < 768px).
+    Open in Acode's preview. No external dependencies.
+    ========================================================================
+  -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <title>UI OS · Shell</title>
+
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="shell.css" />
+  <link rel="stylesheet" href="windows.css" />
+  <link rel="stylesheet" href="settings.css" />
+  <script src="tokens.js"></script>
+  <script src="windows.js" defer></script>
+  <script src="settings.js" defer></script>
+  <script src="shell.js" defer></script>
+</head>
+<body>
+
+  <div class="uios-shell">
+
+    <!-- ===================== TOP BAR ===================== -->
+    <header class="uios-topbar">
+      <span class="uios-topbar__brand">UI OS</span>
+
+      <div class="uios-topbar__right">
+        <span id="uios-status" class="uios-status" role="status">
+          <span class="uios-status__dot" aria-hidden="true"></span>
+          <span id="uios-status-label" class="uios-status__label">Online</span>
+        </span>
+        <time id="uios-clock" class="uios-topbar__clock" aria-label="Current time"></time>
+        <button id="uios-menu-btn" type="button" class="uios-button"
+                aria-haspopup="menu" aria-expanded="false" aria-controls="uios-menu">
+          System
+        </button>
+      </div>
+
+      <!-- System menu -->
+      <div id="uios-menu" class="uios-menu" role="menu" aria-hidden="true">
+        <button type="button" class="uios-menu__item" role="menuitem" data-action="about">About UI OS</button>
+        <div class="uios-menu__sep" role="separator"></div>
+        <button type="button" class="uios-menu__item" role="menuitem" data-action="settings">Settings</button>
+      </div>
+    </header>
+
+    <!-- ===================== DESKTOP (windows live here) ===================== -->
+    <main id="uios-desktop" class="uios-desktop" aria-label="Desktop">
+      <div id="uios-desktop-grid" class="uios-desktop__grid" role="group" aria-label="Apps"></div>
+    </main>
+
+    <!-- ===================== TASKBAR / DOCK ===================== -->
+    <nav class="uios-taskbar" aria-label="Taskbar">
+      <button id="uios-launcher-btn" type="button" class="uios-taskbar__item"
+              aria-haspopup="dialog" aria-expanded="false" aria-controls="uios-launcher"
+              aria-label="Open launcher"></button>
+      <span class="uios-taskbar__divider" aria-hidden="true"></span>
+      <div id="uios-taskbar-apps" class="uios-taskbar__apps" style="display:flex;gap:.5rem;"></div>
+    </nav>
+
+    <!-- ===================== LAUNCHER OVERLAY ===================== -->
+    <div id="uios-launcher" class="uios-launcher" role="dialog" aria-modal="true" aria-label="App launcher" aria-hidden="true">
+      <div class="uios-launcher__panel">
+        <div id="uios-launcher-grid" class="uios-launcher__grid"></div>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

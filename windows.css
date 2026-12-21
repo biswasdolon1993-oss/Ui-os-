@@ -1,0 +1,239 @@
+/* ==========================================================================
+   UI OS · Phase 2 · WINDOW MANAGER (CSS) · Obsidian Titanium
+   Floating windows on desktop (>= 768px), full-screen windows on phone.
+   Uses only --uios-* tokens.
+
+   Motion rule: transform, opacity and visibility only. Spring open/close,
+   spring minimize. Full reduced-motion fallback at the bottom.
+
+   Z-index: windows take z 1..19 (below --uios-z-dropdown 20). Taskbar and
+   top bar sit above them (sticky 30), launcher above that (overlay 40).
+   ========================================================================== */
+
+
+/* ---------- ICONS (shared) -------------------------------------------------*/
+.uios-icon {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.uios-app-icon__glyph .uios-icon {
+  width: 26px;
+  height: 26px;
+}
+
+.uios-taskbar__item .uios-icon {
+  width: 20px;
+  height: 20px;
+}
+
+
+/* ---------- WINDOW ---------------------------------------------------------
+   Position is set through --uios-x / --uios-y (GPU transform). Size is set
+   through width/height when the user resizes.
+   ------------------------------------------------------------------------- */
+.uios-window {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: min(600px, calc(100% - 2rem));
+  height: min(440px, 72%);
+  background-color: var(--uios-surface-elevated);
+  background-image: var(--uios-surface-gradient);
+  border: 1px solid var(--uios-border);
+  border-radius: var(--uios-radius-surface);
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.7);
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(var(--uios-x, 24px), calc(var(--uios-y, 24px) + 48px), 0) scale(0.92);
+  transition:
+    opacity 200ms ease,
+    transform 320ms var(--uios-ease-spring),
+    visibility 0s linear 320ms;
+}
+
+.uios-window.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(var(--uios-x, 24px), var(--uios-y, 24px), 0) scale(1);
+  transition:
+    opacity 200ms ease,
+    transform 320ms var(--uios-ease-spring),
+    visibility 0s;
+}
+
+/* No easing while the user drags or resizes, so the window follows the finger */
+.uios-window.is-dragging,
+.uios-window.is-resizing {
+  transition: none;
+}
+
+.uios-window.is-focused {
+  border-color: var(--uios-border-hover);
+}
+
+.uios-window.is-maximized {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 0;
+}
+
+
+/* ---------- WINDOW PARTS ---------------------------------------------------*/
+.uios-window__header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 0.375rem 0 0.875rem;
+  border-bottom: 1px solid var(--uios-border);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.uios-window.is-dragging .uios-window__header {
+  cursor: grabbing;
+}
+
+.uios-window__title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: var(--uios-heading-tracking);
+}
+
+.uios-window__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.uios-window__btn {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--uios-radius-control);
+  background: transparent;
+  color: var(--uios-text-muted);
+  cursor: pointer;
+  transition: transform var(--uios-duration-fast) ease;
+}
+
+.uios-window__btn:hover {
+  color: var(--uios-text);
+  background-color: var(--uios-surface);
+}
+
+.uios-window__btn:active {
+  transform: scale(0.97);
+}
+
+.uios-window__btn:focus-visible,
+.uios-window:focus-visible {
+  outline: 2px solid var(--uios-accent-2);
+  outline-offset: 2px;
+}
+
+.uios-window__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 1rem;
+  color: var(--uios-text-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.uios-window__resize {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 24px;
+  height: 24px;
+  cursor: nwse-resize;
+  touch-action: none;
+}
+
+.uios-window__resize::after {
+  content: "";
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid var(--uios-text-muted);
+  border-bottom: 2px solid var(--uios-text-muted);
+  border-radius: 0 0 3px 0;
+  opacity: 0.6;
+}
+
+.uios-window__resize:hover::after {
+  opacity: 1;
+}
+
+
+/* ---------- PHONE (< 768px): full-screen windows --------------------------
+   One window fills the screen. Drag and resize are off. Touch targets 44px.
+   ------------------------------------------------------------------------- */
+@media (max-width: 767px) {
+  .uios-window {
+    left: 0;
+    top: 0;
+    width: 100% !important;
+    height: 100% !important;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    transform: translate3d(0, 24px, 0) scale(0.98);
+  }
+  .uios-window.is-open {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  .uios-window__header {
+    min-height: 52px;
+    cursor: default;
+    touch-action: auto;
+  }
+  .uios-window__btn {
+    width: 44px;
+    height: 44px;
+  }
+  .uios-window__btn--max,
+  .uios-window__resize {
+    display: none;
+  }
+}
+
+
+/* ---------- REDUCED MOTION -------------------------------------------------*/
+@media (prefers-reduced-motion: reduce) {
+  .uios-window,
+  .uios-window.is-open {
+    transform: none;
+    transition: opacity 0ms, visibility 0ms;
+  }
+  .uios-window__btn:active {
+    transform: none;
+  }
+}

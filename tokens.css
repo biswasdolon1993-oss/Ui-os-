@@ -1,0 +1,60 @@
+/* ==========================================================================
+   UI OS · DESIGN TOKENS (CSS) · Signature theme: "Obsidian Titanium"
+   Single source of truth for colors, radii, type, motion and z-index.
+   Every component reads these variables. No hardcoded hex in components.
+   Keep this file in sync with tokens.js (index.html checks this on load).
+
+   THEME PRESETS (Pro, later phases):
+   :root holds the default theme. A preset overrides the same variables under
+   a data attribute, e.g.  :root[data-theme="graphite"] { --uios-accent: #...; }
+   Presets go AFTER this block. Do not add data-theme here.
+   ========================================================================== */
+
+:root {
+  /* Surfaces */
+  --uios-canvas: #09090b;
+  --uios-surface: #121215;
+  --uios-surface-elevated: #1c1c21;   /* dropdowns, popovers, floating bars */
+  --uios-surface-gradient: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0) 60%);
+
+  /* Borders */
+  --uios-border: rgba(255, 255, 255, 0.08);
+  --uios-border-hover: rgba(59, 130, 246, 0.5);   /* Electric cobalt glow */
+
+  /* Text */
+  --uios-text: #fafafa;
+  --uios-text-muted: #a1a1aa;
+
+  /* Accents */
+  --uios-accent: #fafafa;             /* Crisp titanium white: primary */
+  --uios-text-on-accent: #09090b;     /* dark text on white buttons */
+  --uios-accent-2: #3b82f6;           /* Electric cobalt: active states, focus, glows */
+
+  /* Radius */
+  --uios-radius-control: 12px;        /* buttons, inputs (rounded-xl) */
+  --uios-radius-surface: 16px;        /* cards, modals (rounded-2xl) */
+
+  /* Type */
+  --uios-font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --uios-heading-tracking: -0.02em;
+
+  /* Motion */
+  --uios-duration-fast: 150ms;
+  --uios-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Z-index scale: floating layers */
+  --uios-z-base: 0;
+  --uios-z-dropdown: 20;
+  --uios-z-sticky: 30;
+  --uios-z-overlay: 40;
+  --uios-z-modal: 50;
+  --uios-z-toast: 60;
+}
+
+/* Base: applied once so every page starts on the canvas */
+html,
+body {
+  background-color: var(--uios-canvas);
+  color: var(--uios-text);
+  font-family: var(--uios-font-sans);
+}

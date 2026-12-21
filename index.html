@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!--
+    ========================================================================
+    UI OS · ENTRY PAGE · Signature theme: "Obsidian Titanium"
+    Purpose: verify the foundation (tokens and sync check) and preview the
+    Phase 1 components. Open it in Acode's preview.
+    ========================================================================
+  -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UI OS · Obsidian Titanium</title>
+
+  <!-- Tailwind via Play CDN (layout utilities only; colors come from tokens) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Design tokens -->
+  <link rel="stylesheet" href="tokens.css" />
+  <script src="tokens.js"></script>
+
+  <!-- Phase 1 components -->
+  <link rel="stylesheet" href="components.css" />
+  <script src="components.js" defer></script>
+</head>
+<body class="min-h-screen p-4 sm:p-8">
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="mx-auto max-w-5xl">
+    <p class="text-xs uppercase tracking-widest" style="color: var(--uios-accent-2)">UI OS · Obsidian Titanium</p>
+    <h1 class="mt-2 text-2xl sm:text-3xl font-semibold" style="letter-spacing: var(--uios-heading-tracking)">
+      Design tokens and components
+    </h1>
+    <p class="mt-2 text-sm" style="color: var(--uios-text-muted)">
+      Every component reads from these values. Nothing is hardcoded.
+    </p>
+  </header>
+
+  <!-- ===================== SYNC CHECK ===================== -->
+  <section class="mx-auto mt-6 max-w-5xl" aria-labelledby="sync-title">
+    <div class="uios-card">
+      <h2 id="sync-title" class="uios-card__title">CSS and JS sync check</h2>
+      <p id="sync-status" class="uios-card__body" aria-live="polite">Checking…</p>
+      <ul id="sync-list" class="mt-2 text-xs space-y-1" style="color: var(--uios-text-muted)"></ul>
+    </div>
+  </section>
+
+  <!-- ===================== COLOR SWATCHES ===================== -->
+  <section class="mx-auto mt-6 max-w-5xl" aria-labelledby="colors-title">
+    <h2 id="colors-title" class="text-sm font-semibold">Colors</h2>
+    <div class="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-3">
+      <!-- Each swatch reads one CSS variable -->
+      <div class="rounded-xl p-3" style="background: var(--uios-surface); border: 1px solid var(--uios-border);">
+        <div class="h-12 rounded-lg" style="background: var(--uios-canvas); border: 1px solid var(--uios-border);"></div>
+        <p class="mt-2 text-xs">Canvas</p>
+        <p class="text-xs" style="color: var(--uios-text-muted)">#09090b</p>
+      </div>
+      <div class="rounded-xl p-3" style="background: var(--uios-surface); border: 1px solid var(--uios-border);">
+        <div class="h-12 rounded-lg" style="background: var(--uios-surface); border: 1px solid var(--uios-border);"></div>
+        <p class="mt-2 text-xs">Surface</p>
+        <p class="text-xs" style="color: var(--uios-text-muted)">#121215</p>
+      </div>
+      <div class="rounded-xl p-3" style="background: var(--uios-surface); border: 1px solid var(--uios-border);">
+        <div class="h-12 rounded-lg" style="background: var(--uios-surface-elevated); border: 1px solid var(--uios-border);"></div>
+        <p class="mt-2 text-xs">Elevated surface</p>
+        <p class="text-xs" style="color: var(--uios-text-muted)">#1c1c21</p>
+      </div>
+      <div class="rounded-xl p-3" style="background: var(--uios-surface); border: 1px solid var(--uios-border);">
+        <div class="h-12 rounded-lg" style="background: var(--uios-accent);"></div>
+        <p class="mt-2 text-xs">Titanium white (primary)</p>
+        <p class="text-xs" style="color: var(--uios-text-muted)">#fafafa</p>
+      </div>
+      <div class="rounded-xl p-3" style="background: var(--uios-surface); border: 1px solid var(--uios-border);">
+        <div class="h-12 rounded-lg" style="background: var(--uios-accent-2);"></div>
+        <p class="mt-2 text-xs">Electric cobalt (secondary)</p>
+        <p class="text-xs" style="color: var(--uios-text-muted)">#3b82f6</p>
+      </div>
+      <div class="rounded-xl p-3" style="background: var(--uios-surface); border: 1px solid var(--uios-border);">
+        <div class="h-12 rounded-lg" style="background: var(--uios-border-hover);"></div>
+        <p class="mt-2 text-xs">Border hover (cobalt glow)</p>
+        <p class="text-xs" style="color: var(--uios-text-muted)">rgba(59,130,246,0.5)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TEXT, BUTTON, RADIUS ===================== -->
+  <section class="mx-auto mt-6 max-w-5xl" aria-labelledby="shape-title">
+    <h2 id="shape-title" class="text-sm font-semibold">Text, button and radius</h2>
+    <div class="mt-3 grid gap-3 sm:grid-cols-2">
+      <div class="uios-card">
+        <p class="text-base font-semibold" style="color: var(--uios-text)">Primary text #fafafa</p>
+        <p class="mt-1 text-sm" style="color: var(--uios-text-muted)">Muted secondary text #a1a1aa</p>
+        <p class="mt-3 text-xs" style="color: var(--uios-text-muted)">Card radius 16px (surface)</p>
+      </div>
+      <div class="uios-card flex flex-col gap-3">
+        <button type="button" class="px-4 py-2 text-sm font-semibold"
+          style="background: var(--uios-accent); color: var(--uios-text-on-accent); border-radius: var(--uios-radius-control);">
+          Primary button (white)
+        </button>
+        <div class="px-4 py-2 text-sm"
+          style="border: 1px solid var(--uios-border); border-radius: var(--uios-radius-control); color: var(--uios-text-muted);">
+          Control radius 12px
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PHASE 1 · COMPONENTS ===================== -->
+  <section class="mx-auto mt-6 max-w-5xl" aria-labelledby="components-title">
+    <h2 id="components-title" class="text-sm font-semibold">Phase 1 components</h2>
+
+    <!-- Block 1: Obsidian card (add uios-card--glass for the blurred variant) -->
+    <div class="mt-3 grid gap-3 sm:grid-cols-2">
+      <article class="uios-card">
+        <h3 class="uios-card__title">Obsidian card</h3>
+        <p class="uios-card__body">Hover to see the cobalt border glow and lift.</p>
+      </article>
+      <article class="uios-card uios-card--glass">
+        <h3 class="uios-card__title">Glass card</h3>
+        <p class="uios-card__body">Same card with a backdrop blur for layering over content.</p>
+      </article>
+    </div>
+
+    <!-- Block 3: Command/search bar (arrows move, Enter selects, Escape clears) -->
+    <div class="mt-6">
+      <div class="uios-command-bar" id="demo-command">
+        <svg class="uios-command-bar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path>
+        </svg>
+        <input class="uios-command-bar__input" type="text" placeholder="Search commands…" aria-label="Search commands" autocomplete="off" />
+        <span class="uios-command-bar__kbd">Esc</span>
+        <div class="uios-command-bar__list"></div>
+      </div>
+      <p id="demo-command-output" class="mt-3 text-xs" style="color: var(--uios-text-muted)" aria-live="polite">
+        Selected commands appear here.
+      </p>
+    </div>
+
+    <!-- Block 2: AI prompt bar (Enter sends, Shift+Enter adds a line) -->
+    <div class="mt-6">
+      <div class="uios-prompt-bar" id="demo-prompt">
+        <textarea class="uios-prompt-bar__input" rows="1" placeholder="Ask anything…" aria-label="Message"></textarea>
+        <button type="button" class="uios-prompt-bar__send" disabled>Send</button>
+      </div>
+      <p id="demo-prompt-output" class="mt-3 text-xs" style="color: var(--uios-text-muted)" aria-live="polite">
+        Submitted prompts appear here.
+      </p>
+    </div>
+
+    <script>
+      // Demo wiring. Runs on window load, after components.js (defer) has loaded.
+      window.addEventListener("load", function () {
+        var commands = [
+          { id: "new-chat", label: "New chat", hint: "Ctrl N" },
+          { id: "open-settings", label: "Open settings", hint: "Ctrl ," },
+          { id: "toggle-theme", label: "Toggle theme", hint: "" },
+          { id: "search-history", label: "Search history", hint: "Ctrl K" }
+        ];
+        var bar = document.getElementById("demo-command");
+        window.UIOS.components.initCommandBar(bar, commands);
+
+        bar.addEventListener("uios:command-select", function (event) {
+          document.getElementById("demo-command-output").textContent = "Selected: " + event.detail.item.label;
+        });
+        document.addEventListener("uios:prompt-submit", function (event) {
+          document.getElementById("demo-prompt-output").textContent = "Submitted: " + event.detail.text;
+        });
+      });
+    </script>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="mx-auto mt-8 max-w-5xl pb-6 text-xs" style="color: var(--uios-text-muted)">
+    Phase 0 check passes when the sync line reads "All tokens match" with no mismatches.
+  </footer>
+
+  <script>
+    // Run the sync check once the page has loaded
+    window.addEventListener("load", function () {
+      var status = document.getElementById("sync-status");
+      var list = document.getElementById("sync-list");
+      var mismatches = window.UIOS.checkSync();
+
+      if (mismatches.length === 0) {
+        status.textContent = "All tokens match (" + Object.keys(window.UIOS.cssNames).length + " checked).";
+        status.style.color = "var(--uios-accent-2)";
+      } else {
+        status.textContent = mismatches.length + " token(s) do not match. Fix tokens.css or tokens.js.";
+        mismatches.forEach(function (m) {
+          var li = document.createElement("li");
+          li.textContent = m.token + ": css=" + m.css + " js=" + m.js;
+          list.appendChild(li);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
